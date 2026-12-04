@@ -6,8 +6,6 @@ import { useConnected, useNow, useWakeLock } from './hooks.js'
 import { StampArt } from './stampView.jsx'
 import HiddenExit from './HiddenExit.jsx'
 
-const REPEAT = (config.staffRepeatSeconds || 30) * 1000
-
 function timeText(at, now) {
   if (!at) return ''
   const d = new Date(at)
@@ -45,18 +43,8 @@ export default function Staff({ settings, onExit }) {
 
   const unseen = useMemo(() => list.filter((s) => !s.seenAt), [list])
 
-  // まだ確認していないスタンプがある間は、REPEAT 秒ごとに鳴らし直す
-  useEffect(() => {
-    if (!unseen.length) return
-    const t = setInterval(() => {
-      setFlash(true); setTimeout(() => setFlash(false), 1500)
-      if (soundRef.current) playIncoming()
-      vibrate([300, 150, 300])
-    }, REPEAT)
-    return () => clearInterval(t)
-  }, [unseen.length])
-
-  const enableSound = () => { unlockAudio(); setSoundOn(true); setTimeout(() => playIncoming(), 100) }
+  // 音をオンにするだけ。タップした時には鳴らさない（スタンプが届いた時に1回だけ鳴る）
+  const enableSound = () => { unlockAudio(); setSoundOn(true) }
 
   return (
     <div className={'staff' + (flash ? ' flash' : '') + (unseen.length ? ' has-unseen' : '')}>

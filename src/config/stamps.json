@@ -124,6 +124,5 @@
     }
   ],
   "cooldownSeconds": 3,
-  "keepHours": 24,
-  "staffRepeatSeconds": 30
+  "keepHours": 24
 }
