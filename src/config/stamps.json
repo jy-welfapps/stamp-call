@@ -1,5 +1,5 @@
 {
-  "_説明": "スタンプの種類と文言はここで変える。emoji の代わりに image に 'stamps/〇〇.svg' を書くと自作の絵になる。sets は子ども（端末）ごとに選べるスタンプのセット。",
+  "_説明": "スタンプの種類と文言はここで変える。emoji の代わりに image に 'stamps/〇〇.svg' を書くと自作の絵になる。sets は子ども（端末）ごとに選べるスタンプのセット。 sound に 'meow' を書くと、押した時の音が猫の鳴き声になる。",
   "sets": [
     {
       "id": "one",
@@ -75,7 +75,8 @@
       "label": "おわったにゃん",
       "image": "stamps/neko.svg",
       "emoji": "🐱",
-      "color": "#fff3bf"
+      "color": "#fff3bf",
+      "sound": "meow"
     }
   },
   "devices": [

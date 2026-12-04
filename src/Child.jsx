@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import config from './config/stamps.json'
 import { joinRoom, sendStamp, watchStamp } from './firebase.js'
-import { playSent, playSeen, unlockAudio, vibrate } from './sound.js'
+import { playSent, playSeen, playMeow, playMeowSeen, unlockAudio, vibrate } from './sound.js'
 import { useConnected } from './hooks.js'
 import { StampArt } from './stampView.jsx'
 import HiddenExit from './HiddenExit.jsx'
@@ -51,7 +51,8 @@ export default function Child({ settings, onExit, onChangeSet }) {
     setCoolUntil(Date.now() + COOLDOWN)
     setGlow(stamp.color || '#fff3bf')
     setTimeout(() => setGlow(null), 1200)
-    playSent(); vibrate(80)
+    if (stamp.sound === 'meow') playMeow(); else playSent()
+    vibrate(80)
     if (stopWatch.current) { stopWatch.current(); stopWatch.current = null }
     setLast({ key: null, stamp, status: 'sending' })
     // ネットが遅い時は8秒で「おくれなかった」
@@ -64,7 +65,7 @@ export default function Child({ settings, onExit, onChangeSet }) {
       stopWatch.current = watchStamp(settings.room, key, (v) => {
         if (v && v.seenAt) {
           setLast((l) => (l && l.key === key && l.status !== 'seen' ? { ...l, status: 'seen' } : l))
-          playSeen()
+          if (stamp.sound === 'meow') playMeowSeen(); else playSeen()
           if (stopWatch.current) { stopWatch.current(); stopWatch.current = null }
         }
       })
