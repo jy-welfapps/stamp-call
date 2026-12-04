@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- おわったにゃん：オリジナルの猫（2026-12-04）。まばたき・しっぽがゆれる -->
+  <g>
+    <!-- しっぽ -->
+    <path d="M150 168 q36 -6 34 -44" fill="none" stroke="#f4a259" stroke-width="13" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" values="0 150 168; 9 150 168; 0 150 168" dur="2.4s" repeatCount="indefinite"/>
+    </path>
+    <!-- からだ -->
+    <ellipse cx="100" cy="160" rx="56" ry="34" fill="#f8b878"/>
+    <ellipse cx="100" cy="166" rx="30" ry="22" fill="#fff4e6"/>
+    <!-- 耳 -->
+    <path d="M42 70 L50 18 L88 46 Z" fill="#f8b878"/>
+    <path d="M158 70 L150 18 L112 46 Z" fill="#f8b878"/>
+    <path d="M52 58 L56 32 L76 47 Z" fill="#ffc9d6"/>
+    <path d="M148 58 L144 32 L124 47 Z" fill="#ffc9d6"/>
+    <!-- かお -->
+    <ellipse cx="100" cy="88" rx="64" ry="54" fill="#f8b878"/>
+    <!-- しま -->
+    <path d="M92 38 q8 10 0 20 M108 38 q-8 10 0 20" stroke="#e07a2e" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- 目（まばたき） -->
+    <g fill="#3b2a20">
+      <ellipse cx="74" cy="84" rx="8" ry="10">
+        <animate attributeName="ry" values="10;10;1;10;10" keyTimes="0;0.9;0.94;0.98;1" dur="4s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="126" cy="84" rx="8" ry="10">
+        <animate attributeName="ry" values="10;10;1;10;10" keyTimes="0;0.9;0.94;0.98;1" dur="4s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+    <circle cx="77" cy="80" r="3" fill="#fff"/><circle cx="129" cy="80" r="3" fill="#fff"/>
+    <!-- ほっぺ -->
+    <ellipse cx="58" cy="104" rx="10" ry="6" fill="#ff9fb2" opacity=".7"/>
+    <ellipse cx="142" cy="104" rx="10" ry="6" fill="#ff9fb2" opacity=".7"/>
+    <!-- 鼻と口 -->
+    <path d="M94 98 h12 l-6 7 z" fill="#e8637a"/>
+    <path d="M100 105 q-7 10 -15 4 M100 105 q7 10 15 4" stroke="#3b2a20" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <!-- ひげ -->
+    <path d="M44 96 h-26 M46 106 l-24 6 M156 96 h26 M154 106 l24 6" stroke="#3b2a20" stroke-width="3" stroke-linecap="round"/>
+    <!-- 手（前足） -->
+    <ellipse cx="76" cy="142" rx="14" ry="10" fill="#fff4e6"/>
+    <ellipse cx="124" cy="142" rx="14" ry="10" fill="#fff4e6"/>
+  </g>
+</svg>

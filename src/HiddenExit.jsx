@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import config from './config/stamps.json'
 
 // 設定のパネル：部屋コードの確認と、最初の画面にもどる
 // - 職員モード：見えるボタン（visible）ですぐ開く
 // - 児童モード：右上のうすい ⚙ を2秒長押し、またはすばやく5回タップで開く（子どもが間違えて開かないように）
-export default function HiddenExit({ onExit, room, visible = false }) {
+export default function HiddenExit({ onExit, room, visible = false, setId, onChangeSet }) {
   const timer = useRef(null)
   const [open, setOpen] = useState(false)
   const [holding, setHolding] = useState(false)
@@ -54,6 +55,17 @@ export default function HiddenExit({ onExit, room, visible = false }) {
             <h3>設定 <small className="muted">v{__APP_VERSION__}</small></h3>
             <p className="muted small">部屋コード</p>
             <p className="room-show">{room}</p>
+            {onChangeSet && (
+              <>
+                <hr />
+                <p className="muted small">スタンプをかえる（部屋コードはそのまま）</p>
+                <div className="row wrap" style={{ justifyContent: 'flex-start' }}>
+                  {config.sets.map((s) => (
+                    <button key={s.id} className={'choice small' + (setId === s.id ? ' on' : '')} onClick={() => { onChangeSet(s.id); close() }}>{s.name}</button>
+                  ))}
+                </div>
+              </>
+            )}
             <hr />
             <p>最初の設定の画面にもどりますか？<br /><small className="muted">（もどると、この端末のモード・部屋コードをもう一度入れます）<br />確認のため「7 + 5」の答えを入れてください</small></p>
             <input inputMode="numeric" value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="こたえ" />

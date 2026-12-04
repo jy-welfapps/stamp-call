@@ -5,36 +5,122 @@
       "id": "one",
       "name": "1こ（おわった だけ）",
       "columns": 1,
-      "stamps": ["owatta"]
+      "stamps": [
+        "owatta"
+      ]
+    },
+    {
+      "id": "neko",
+      "name": "1こ（おわったにゃん・ねこの絵）",
+      "columns": 1,
+      "stamps": [
+        "owatta_neko"
+      ]
     },
     {
       "id": "two",
       "name": "2こ（おわった・てつだって）",
       "columns": 2,
-      "stamps": ["owatta", "tetsudatte"]
+      "stamps": [
+        "owatta",
+        "tetsudatte"
+      ]
     },
     {
       "id": "six",
       "name": "6こ",
       "columns": 3,
-      "stamps": ["owatta", "tetsudatte", "toire", "iyada", "ureshii", "yasumitai"]
+      "stamps": [
+        "owatta",
+        "tetsudatte",
+        "toire",
+        "iyada",
+        "ureshii",
+        "yasumitai"
+      ]
     }
   ],
   "stamps": {
-    "owatta":    { "label": "おわった",   "emoji": "✅", "color": "#d3f9d8" },
-    "tetsudatte": { "label": "てつだって", "emoji": "🙋", "color": "#ffe3e3" },
-    "toire":     { "label": "トイレ",     "emoji": "🚻", "color": "#d0ebff" },
-    "iyada":     { "label": "いやだ",     "emoji": "🙅", "color": "#fff3bf" },
-    "ureshii":   { "label": "うれしい",   "emoji": "😊", "color": "#ffdeeb" },
-    "yasumitai": { "label": "やすみたい", "emoji": "😴", "color": "#e5dbff" }
+    "owatta": {
+      "label": "おわった",
+      "emoji": "✅",
+      "color": "#d3f9d8"
+    },
+    "tetsudatte": {
+      "label": "てつだって",
+      "emoji": "🙋",
+      "color": "#ffe3e3"
+    },
+    "toire": {
+      "label": "トイレ",
+      "emoji": "🚻",
+      "color": "#d0ebff"
+    },
+    "iyada": {
+      "label": "いやだ",
+      "emoji": "🙅",
+      "color": "#fff3bf"
+    },
+    "ureshii": {
+      "label": "うれしい",
+      "emoji": "😊",
+      "color": "#ffdeeb"
+    },
+    "yasumitai": {
+      "label": "やすみたい",
+      "emoji": "😴",
+      "color": "#e5dbff"
+    },
+    "owatta_neko": {
+      "label": "おわったにゃん",
+      "image": "stamps/neko.svg",
+      "emoji": "🐱",
+      "color": "#fff3bf"
+    }
   },
   "devices": [
-    { "id": "inu-ao",      "icon": "🐶", "name": "いぬ",   "color": "#4dabf7", "colorName": "あお" },
-    { "id": "neko-aka",    "icon": "🐱", "name": "ねこ",   "color": "#ff6b6b", "colorName": "あか" },
-    { "id": "usagi-midori","icon": "🐰", "name": "うさぎ", "color": "#51cf66", "colorName": "みどり" },
-    { "id": "kuma-kiiro",  "icon": "🐻", "name": "くま",   "color": "#fcc419", "colorName": "きいろ" },
-    { "id": "kaeru-murasaki","icon": "🐸", "name": "かえる", "color": "#9775fa", "colorName": "むらさき" },
-    { "id": "pengin-orange","icon": "🐧", "name": "ペンギン","color": "#ff922b", "colorName": "オレンジ" }
+    {
+      "id": "inu-ao",
+      "icon": "🐶",
+      "name": "いぬ",
+      "color": "#4dabf7",
+      "colorName": "あお"
+    },
+    {
+      "id": "neko-aka",
+      "icon": "🐱",
+      "name": "ねこ",
+      "color": "#ff6b6b",
+      "colorName": "あか"
+    },
+    {
+      "id": "usagi-midori",
+      "icon": "🐰",
+      "name": "うさぎ",
+      "color": "#51cf66",
+      "colorName": "みどり"
+    },
+    {
+      "id": "kuma-kiiro",
+      "icon": "🐻",
+      "name": "くま",
+      "color": "#fcc419",
+      "colorName": "きいろ"
+    },
+    {
+      "id": "kaeru-murasaki",
+      "icon": "🐸",
+      "name": "かえる",
+      "color": "#9775fa",
+      "colorName": "むらさき"
+    },
+    {
+      "id": "pengin-orange",
+      "icon": "🐧",
+      "name": "ペンギン",
+      "color": "#ff922b",
+      "colorName": "オレンジ"
+    }
   ],
   "cooldownSeconds": 3,
   "keepHours": 24,

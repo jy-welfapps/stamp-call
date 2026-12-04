@@ -21,6 +21,6 @@ export default function App() {
   const reset = () => { clearSettings(); setSettings(null) }
 
   if (!settings) return <Setup onStart={start} />
-  if (settings.mode === 'child') return <Child settings={settings} onExit={reset} />
+  if (settings.mode === 'child') return <Child settings={settings} onExit={reset} onChangeSet={(setId) => start({ ...settings, setId })} />
   return <Staff settings={settings} onExit={reset} />
 }

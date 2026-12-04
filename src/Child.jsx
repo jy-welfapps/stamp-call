@@ -8,7 +8,7 @@ import HiddenExit from './HiddenExit.jsx'
 
 const COOLDOWN = (config.cooldownSeconds || 3) * 1000
 
-export default function Child({ settings, onExit }) {
+export default function Child({ settings, onExit, onChangeSet }) {
   const device = config.devices.find((d) => d.id === settings.deviceId) || config.devices[0]
   const set = config.sets.find((s) => s.id === settings.setId) || config.sets[0]
   const stamps = set.stamps.map((id) => ({ id, ...config.stamps[id] })).filter((s) => s.label)
@@ -79,7 +79,7 @@ export default function Child({ settings, onExit }) {
 
   return (
     <div className="child" style={{ '--device': device.color }}>
-      <HiddenExit onExit={onExit} room={settings.room} />
+      <HiddenExit onExit={onExit} room={settings.room} setId={set.id} onChangeSet={onChangeSet} />
       <header className="child-head">
         <span className="device-badge" style={{ background: device.color }}>{device.icon}</span>
         {!connected && <span className="offline">つながっていません</span>}
