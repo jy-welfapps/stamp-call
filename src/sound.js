@@ -102,6 +102,14 @@ export function playIncoming() {
   tone(880, 1.0, 0.4, 0.35, 'triangle'); tone(660, 1.35, 0.6, 0.35, 'triangle')
 }
 
+/** 職員側：猫のスタンプが届いた時の音（にゃ〜お×2。ピンポンと同じくらい目立つように） */
+export function playIncomingMeow() {
+  if (!ctx) return
+  if (ctx.state === 'suspended') ctx.resume()
+  meowInto(ctx, ctx.currentTime, 0.75, 0.9, 1)
+  meowInto(ctx, ctx.currentTime + 1.0, 0.75, 0.9, 1)
+}
+
 export function vibrate(pattern) {
   try { if (navigator.vibrate) navigator.vibrate(pattern) } catch (e) { /* 非対応 */ }
 }

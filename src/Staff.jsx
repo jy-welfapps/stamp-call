@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import config from './config/stamps.json'
 import { joinRoom, watchRecent, watchNew, markSeen, cleanupOld } from './firebase.js'
-import { audioReady, playIncoming, unlockAudio, vibrate } from './sound.js'
+import { audioReady, playIncoming, playIncomingMeow, unlockAudio, vibrate } from './sound.js'
 import { useConnected, useNow, useWakeLock } from './hooks.js'
 import { StampArt } from './stampView.jsx'
 import HiddenExit from './HiddenExit.jsx'
@@ -30,9 +30,12 @@ export default function Staff({ settings, onExit }) {
     let stopA = null, stopB = null, cleanTimer = null
     joinRoom(settings.room).then(() => {
       stopA = watchRecent(settings.room, setList)
-      stopB = watchNew(settings.room, () => {
+      stopB = watchNew(settings.room, (s) => {
         setFlash(true); setTimeout(() => setFlash(false), 1500)
-        if (soundRef.current) playIncoming()
+        // 猫のスタンプ（sound: 'meow'）なら猫の鳴き声、それ以外はピンポン
+        if (soundRef.current) {
+          if (config.stamps[s?.stampId]?.sound === 'meow') playIncomingMeow(); else playIncoming()
+        }
         vibrate([300, 150, 300])
       })
       cleanupOld(settings.room).catch(() => {})
