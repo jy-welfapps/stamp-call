@@ -54,7 +54,7 @@ export default function Child({ settings, onExit, onChangeSet }) {
     setGlow(stamp.color || '#fff3bf')
     setTimeout(() => setGlow(null), 1200)
     if (stamp.effect === 'hanko') { const n = Date.now(); setHanko(n); setTimeout(() => setHanko((h) => (h === n ? 0 : h)), 1700) }
-    if (stamp.childSound === 'soft') playSoft(); else if (stamp.sound === 'meow') playMeow(); else playSent()
+    if (stamp.childSound === 'none') { /* 音なし */ } else if (stamp.childSound === 'soft') playSoft(); else if (stamp.sound === 'meow') playMeow(); else playSent()
     vibrate(80)
     if (stopWatch.current) { stopWatch.current(); stopWatch.current = null }
     setLast({ key: null, stamp, status: 'sending' })
@@ -68,7 +68,7 @@ export default function Child({ settings, onExit, onChangeSet }) {
       stopWatch.current = watchStamp(settings.room, key, (v) => {
         if (v && v.seenAt) {
           setLast((l) => (l && l.key === key && l.status !== 'seen' ? { ...l, status: 'seen' } : l))
-          if (stamp.childSound === 'soft') playSoftSeen(); else if (stamp.sound === 'meow') playMeowSeen(); else playSeen()
+          if (stamp.childSound === 'none') { /* 音なし */ } else if (stamp.childSound === 'soft') playSoftSeen(); else if (stamp.sound === 'meow') playMeowSeen(); else playSeen()
           if (stopWatch.current) { stopWatch.current(); stopWatch.current = null }
         }
       })

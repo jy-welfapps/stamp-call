@@ -1,5 +1,5 @@
 {
-  "_説明": "スタンプの種類と文言はここで変える。emoji の代わりに image に 'stamps/〇〇.svg' を書くと自作の絵になる。sets は子ども（端末）ごとに選べるスタンプのセット。 sound に 'meow' を書くと、猫の鳴き声になる（職員側の通知も猫）。childSound に 'soft' を書くと、児童側だけ小さなオルゴールの音になる。effect に 'hanko' を書くと、押した時に「よくできました」のはんこが画面に出る。",
+  "_説明": "スタンプの種類と文言はここで変える。emoji の代わりに image に 'stamps/〇〇.svg' を書くと自作の絵になる。sets は子ども（端末）ごとに選べるスタンプのセット。 sound に 'meow' を書くと、猫の鳴き声になる（職員側の通知も猫）。childSound に 'soft' を書くと児童側だけ小さなオルゴールの音、'none' を書くと児童側は音なし（振動・画面の演出だけ）。effect に 'hanko' を書くと、押した時に「よくできました」のはんこが画面に出る。",
   "sets": [
     {
       "id": "one",
@@ -77,7 +77,7 @@
       "emoji": "🐱",
       "color": "#fff3bf",
       "sound": "meow",
-      "childSound": "soft",
+      "childSound": "none",
       "effect": "hanko"
     }
   },
