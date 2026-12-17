@@ -176,3 +176,12 @@ function bell(freq, start, dur, vol) {
     o.connect(g).connect(ctx.destination); o.start(t0); o.stop(t0 + dur + 0.05)
   })
 }
+
+/** 職員側：猫のスタンプ（みすず）が届いた時の「チャララーン」。達成の音。耳に痛くないよう、やわらかい音で中くらいの大きさ */
+export function playIncomingFanfare() {
+  if (!ctx) return
+  if (ctx.state === 'suspended') ctx.resume()
+  // チャ・ラ・ラ・ラーン（ソ・ド・ミ・ソ→最後に和音を伸ばす）
+  ;[[784, 0], [1047, 0.11], [1319, 0.22]].forEach(([f, t]) => bell(f, t, 0.5, 0.12))
+  ;[[1568, 0.36], [1319, 0.36], [1047, 0.36]].forEach(([f, t]) => bell(f, t, 1.6, 0.09))
+}

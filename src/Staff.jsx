@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import config from './config/stamps.json'
 import { joinRoom, watchRecent, watchNew, markSeen, cleanupOld } from './firebase.js'
-import { audioReady, playIncoming, playIncomingMeow, unlockAudio, vibrate } from './sound.js'
+import { audioReady, playIncoming, playIncomingFanfare, unlockAudio, vibrate } from './sound.js'
 import { useConnected, useNow, useWakeLock } from './hooks.js'
 import { StampArt } from './stampView.jsx'
 import HiddenExit from './HiddenExit.jsx'
@@ -34,7 +34,8 @@ export default function Staff({ settings, onExit }) {
         setFlash(true); setTimeout(() => setFlash(false), 1500)
         // 猫のスタンプ（sound: 'meow'）なら猫の鳴き声、それ以外はピンポン
         if (soundRef.current) {
-          if (config.stamps[s?.stampId]?.sound === 'meow') playIncomingMeow(); else playIncoming()
+          // みすずの猫のスタンプは「チャララーン」（猫の鳴き声は耳が痛いと言ったので、12/17にやめた）
+          if (config.stamps[s?.stampId]?.sound === 'meow') playIncomingFanfare(); else playIncoming()
         }
         vibrate([300, 150, 300])
       })
