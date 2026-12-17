@@ -148,3 +148,31 @@ export function playIncomingMeow() {
 export function vibrate(pattern) {
   try { if (navigator.vibrate) navigator.vibrate(pattern) } catch (e) { /* 非対応 */ }
 }
+
+/** 児童側：小さなオルゴールの音（BGMのように聞き流せる大きさ）。押した時 */
+export function playSoft() {
+  if (!ctx) return
+  if (ctx.state === 'suspended') ctx.resume()
+  // ド・ミ・ソ・ド を、やわらかく小さく
+  ;[[1047, 0], [1319, 0.18], [1568, 0.36], [2093, 0.56]].forEach(([f, t]) => bell(f, t, 1.2, 0.05))
+}
+
+/** 児童側：小さなオルゴールの音。先生が「みた」を押した時（2音だけ） */
+export function playSoftSeen() {
+  if (!ctx) return
+  if (ctx.state === 'suspended') ctx.resume()
+  bell(1568, 0, 1.0, 0.045); bell(2093, 0.22, 1.2, 0.045)
+}
+
+// オルゴールっぽい音：すぐ鳴って、ゆっくり消える（倍音を少し足す）
+function bell(freq, start, dur, vol) {
+  const t0 = ctx.currentTime + start
+  ;[[1, 1], [2, 0.25], [3, 0.08]].forEach(([m, a]) => {
+    const o = ctx.createOscillator(); const g = ctx.createGain()
+    o.type = 'sine'; o.frequency.value = freq * m
+    g.gain.setValueAtTime(0.0001, t0)
+    g.gain.exponentialRampToValueAtTime(vol * a, t0 + 0.01)
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur)
+    o.connect(g).connect(ctx.destination); o.start(t0); o.stop(t0 + dur + 0.05)
+  })
+}

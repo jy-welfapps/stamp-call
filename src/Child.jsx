@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import config from './config/stamps.json'
 import { joinRoom, sendStamp, watchStamp } from './firebase.js'
-import { playSent, playSeen, playMeow, playMeowSeen, unlockAudio, vibrate } from './sound.js'
+import { playSent, playSeen, playMeow, playMeowSeen, playSoft, playSoftSeen, unlockAudio, vibrate } from './sound.js'
+import Hanko from './Hanko.jsx'
 import { useConnected } from './hooks.js'
 import { StampArt } from './stampView.jsx'
 import HiddenExit from './HiddenExit.jsx'
@@ -15,6 +16,7 @@ export default function Child({ settings, onExit, onChangeSet }) {
 
   const [ready, setReady] = useState(false)
   const [glow, setGlow] = useState(null)          // 光らせる色
+  const [hanko, setHanko] = useState(0)          // はんこを出す（数字が変わるたびに出し直す）
   const [coolUntil, setCoolUntil] = useState(0)
   const [last, setLast] = useState(null)          // { key, stamp, status: 'sending'|'sent'|'seen'|'failed' }
   const connected = useConnected()
@@ -51,7 +53,8 @@ export default function Child({ settings, onExit, onChangeSet }) {
     setCoolUntil(Date.now() + COOLDOWN)
     setGlow(stamp.color || '#fff3bf')
     setTimeout(() => setGlow(null), 1200)
-    if (stamp.sound === 'meow') playMeow(); else playSent()
+    if (stamp.effect === 'hanko') { const n = Date.now(); setHanko(n); setTimeout(() => setHanko((h) => (h === n ? 0 : h)), 1700) }
+    if (stamp.childSound === 'soft') playSoft(); else if (stamp.sound === 'meow') playMeow(); else playSent()
     vibrate(80)
     if (stopWatch.current) { stopWatch.current(); stopWatch.current = null }
     setLast({ key: null, stamp, status: 'sending' })
@@ -65,7 +68,7 @@ export default function Child({ settings, onExit, onChangeSet }) {
       stopWatch.current = watchStamp(settings.room, key, (v) => {
         if (v && v.seenAt) {
           setLast((l) => (l && l.key === key && l.status !== 'seen' ? { ...l, status: 'seen' } : l))
-          if (stamp.sound === 'meow') playMeowSeen(); else playSeen()
+          if (stamp.childSound === 'soft') playSoftSeen(); else if (stamp.sound === 'meow') playMeowSeen(); else playSeen()
           if (stopWatch.current) { stopWatch.current(); stopWatch.current = null }
         }
       })
@@ -104,6 +107,7 @@ export default function Child({ settings, onExit, onChangeSet }) {
       </footer>
 
       {glow && <div className="glow" style={{ '--glow': glow }} />}
+      {hanko ? <Hanko key={hanko} /> : null}
     </div>
   )
 }

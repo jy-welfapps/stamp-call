@@ -102,3 +102,16 @@ button:disabled { opacity: .5; cursor: default; }
 .foot { margin-top: 24px; }
 .child-status { position: relative; }
 .version { position: absolute; left: 0; bottom: 0; font-size: .7rem; color: #c9b99c; font-weight: 400; }
+
+/* 「よくできました」のはんこ：上からドンと押されて、少し弾んで、すっと消える（1.6秒） */
+.hanko-back { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 50; }
+.hanko { animation: hanko 1.6s ease-out forwards; transform-origin: center; filter: drop-shadow(0 2px 0 rgba(224,49,49,.15)); }
+@keyframes hanko {
+  0%   { opacity: 0; transform: scale(2.2) rotate(-14deg); }
+  18%  { opacity: 1; transform: scale(.92) rotate(-8deg); }
+  28%  { transform: scale(1.04) rotate(-8deg); }
+  36%  { transform: scale(1) rotate(-8deg); }
+  80%  { opacity: 1; transform: scale(1) rotate(-8deg); }
+  100% { opacity: 0; transform: scale(1) rotate(-8deg); }
+}
+@media (prefers-reduced-motion: reduce) { .hanko { animation: hankoFade 1.6s ease-out forwards; } @keyframes hankoFade { 0%,80% { opacity: 1; } 100% { opacity: 0; } } }
