@@ -1,10 +1,36 @@
-// 音ファイルを使わず Web Audio で鳴らす（オフラインでも鳴る・ファイル不要）
+// 基本は Web Audio で合成して鳴らす（オフラインでも鳴る）
+// 猫の鳴き声だけは、public/sounds/meow.mp3 があれば本物の録音を使う（なければ合成音）
 // iPad の Safari は、画面を一度タップしないと音が出ない → unlockAudio() をボタンの中で呼ぶ
 let ctx = null
+
+// 猫の鳴き声の録音（効果音ラボ。無料・クレジット不要）。読み込めない時は合成音
+const MEOW_FILES = { press: 'meow.mp3', seen: 'meow-seen.mp3', staff: 'meow-staff.mp3' }
+const meowBufs = {}
+let meowLoading = false
+function loadMeows() {
+  if (meowLoading || !ctx) return
+  meowLoading = true
+  Object.entries(MEOW_FILES).forEach(([k, f]) => {
+    fetch(`${import.meta.env.BASE_URL}sounds/${f}`)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('no file'))))
+      .then((ab) => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
+      .then((buf) => { meowBufs[k] = buf })
+      .catch(() => { /* ファイルがない時は合成音のまま */ })
+  })
+}
+
+/** 録音を鳴らして、鳴り終わる時刻を返す */
+function sampleAt(buf, t, vol = 1) {
+  const src = ctx.createBufferSource(); src.buffer = buf
+  const g = ctx.createGain(); g.gain.value = vol
+  src.connect(g).connect(ctx.destination); src.start(t)
+  return t + buf.duration
+}
 
 export function unlockAudio() {
   try {
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)()
+    loadMeows()
     if (ctx.state === 'suspended') ctx.resume()
     // 無音を一瞬鳴らして解錠
     const o = ctx.createOscillator(); const g = ctx.createGain()
@@ -76,6 +102,7 @@ export function meowInto(c, t0 = 0, len = 0.75, vol = 0.35, pitch = 1) {
 export function playMeow() {
   if (!ctx) return
   if (ctx.state === 'suspended') ctx.resume()
+  if (meowBufs.press) { sampleAt(meowBufs.press, ctx.currentTime); return }
   meowInto(ctx, ctx.currentTime, 0.75, 0.9, 1)
 }
 
@@ -83,6 +110,7 @@ export function playMeow() {
 export function playMeowSeen() {
   if (!ctx) return
   if (ctx.state === 'suspended') ctx.resume()
+  if (meowBufs.seen) { sampleAt(meowBufs.seen, ctx.currentTime); return }
   meowInto(ctx, ctx.currentTime, 0.32, 0.75, 1.25)
   meowInto(ctx, ctx.currentTime + 0.4, 0.32, 0.75, 1.25)
 }
@@ -106,6 +134,12 @@ export function playIncoming() {
 export function playIncomingMeow() {
   if (!ctx) return
   if (ctx.state === 'suspended') ctx.resume()
+  if (meowBufs.staff) {
+    // 職員側は目立つように2回（長い鳴き声→短い鳴き声）
+    const end = sampleAt(meowBufs.staff, ctx.currentTime)
+    if (meowBufs.press) sampleAt(meowBufs.press, end + 0.3)
+    return
+  }
   meowInto(ctx, ctx.currentTime, 0.75, 0.9, 1)
   meowInto(ctx, ctx.currentTime + 1.0, 0.75, 0.9, 1)
 }
