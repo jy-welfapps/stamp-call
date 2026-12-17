@@ -36,6 +36,23 @@ export default function HiddenExit({ onExit, room, visible = false, setId, onCha
 
   const close = () => { setOpen(false); setAnswer('') }
 
+  const [updating, setUpdating] = useState(false)
+  // 古いサービスワーカーと保存された古いファイルを消して、読みこみ直す（設定は localStorage なので消えない）
+  const forceUpdate = async () => {
+    setUpdating(true)
+    try {
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations()
+        await Promise.all(regs.map((r) => r.unregister()))
+      }
+      if (window.caches) {
+        const keys = await caches.keys()
+        await Promise.all(keys.map((k) => caches.delete(k)))
+      }
+    } catch (e) { /* 消せなくても読みこみ直す */ }
+    location.replace(location.pathname + '?v=' + Date.now())
+  }
+
   return (
     <>
       {visible ? (
@@ -55,6 +72,10 @@ export default function HiddenExit({ onExit, room, visible = false, setId, onCha
             <h3>設定 <small className="muted">v{__APP_VERSION__}</small></h3>
             <p className="muted small">部屋コード</p>
             <p className="room-show">{room}</p>
+            <button className="btn" style={{ width: '100%' }} disabled={updating} onClick={forceUpdate}>
+              {updating ? '最新版を読みこみ中…' : '最新版にする'}
+            </button>
+            <p className="muted small">（部屋コードやモードはそのまま。古い版を消して読みこみ直します）</p>
             {onChangeSet && (
               <>
                 <hr />
