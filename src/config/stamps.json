@@ -126,5 +126,5 @@
     }
   ],
   "cooldownSeconds": 3,
-  "keepHours": 24
+  "keepHours": 10
 }
