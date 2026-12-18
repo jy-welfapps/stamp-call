@@ -1,4 +1,4 @@
-// 「よくできました」の猫のはんこ。押した時に1.6秒だけ画面に出る（うるさくしない・毎回同じ動き）
+// 「よくできました」の猫のはんこ。押した時に5秒だけ画面に出る（うるさくしない・毎回同じ動き）
 export default function Hanko() {
   return (
     <div className="hanko-back" aria-hidden="true">

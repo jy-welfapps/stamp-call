@@ -53,7 +53,7 @@ export default function Child({ settings, onExit, onChangeSet }) {
     setCoolUntil(Date.now() + COOLDOWN)
     setGlow(stamp.color || '#fff3bf')
     setTimeout(() => setGlow(null), 1200)
-    if (stamp.effect === 'hanko') { const n = Date.now(); setHanko(n); setTimeout(() => setHanko((h) => (h === n ? 0 : h)), 1700) }
+    if (stamp.effect === 'hanko') { const n = Date.now(); setHanko(n); setTimeout(() => setHanko((h) => (h === n ? 0 : h)), 5100) }
     if (stamp.childSound === 'none') { /* 音なし */ } else if (stamp.childSound === 'soft') playSoft(); else if (stamp.sound === 'meow') playMeow(); else playSent()
     vibrate(80)
     if (stopWatch.current) { stopWatch.current(); stopWatch.current = null }
